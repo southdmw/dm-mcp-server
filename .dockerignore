@@ -1,0 +1,25 @@
+# Binaries and build artifacts
+/dm-mcp-server
+/dm-mcp-server.exe
+/dm-mcp-server.exe~
+*.exe
+*.exe~
+*.test
+*.out
+*.log
+*.tmp
+
+# Dependency caches
+/bin/
+/vendor/
+
+# VCS metadata
+/.git
+/.gitignore
+
+# Editor settings
+/.idea/
+/.vscode/
+
+# OS junk files
+.DS_Store
