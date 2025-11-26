@@ -71,6 +71,33 @@ go run main.go \
   -schema <模式名>
 ```
 
+## Docker 部署
+
+项目已经提供 `Dockerfile`，可以通过 Docker 来封装并运行 MCP 服务。
+
+### 构建镜像
+```bash
+docker build -t dm-mcp-server:latest .
+```
+
+### 运行容器
+```bash
+docker run -it --rm --name dm-mcp-server \
+  -e DM_HOST=<达梦数据库地址> \
+  -e DM_PORT=5236 \
+  -e DM_USERNAME=<用户名> \
+  -e DM_PASSWORD=<密码> \
+  -e DM_SCHEMA=<模式名> \
+  dm-mcp-server:latest
+```
+
+> 容器默认使用标准输入/输出作为通信通道，请确认网络能够访问达梦数据库主机（可通过加入相同 Docker 网络或映射宿主网络来实现）。
+
+如需在容器内仅查看版本，可追加 `--version` 参数：
+```bash
+docker run --rm dm-mcp-server:latest --version
+```
+
 ## 项目结构
 ```
 dm-mcp-server/
